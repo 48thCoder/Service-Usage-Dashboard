@@ -5,6 +5,7 @@ const { prepare, dashboard } = require('./metrics');
 const data = prepare(require('./data/service-usage.json'));
 const assets = {
   '/': ['index.html', 'text/html'],
+  '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
   '/app.js': ['app.js', 'text/javascript'],
   '/style.css': ['style.css', 'text/css']
 };

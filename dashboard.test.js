@@ -66,7 +66,7 @@ test('the HTTP API filters rows and metrics and rejects unknown services', async
   assert.equal(data.items[0].current.toFixed(2), '2.70');
   assert.equal(data.items[0].change.toFixed(2), '1.85');
   assert.equal((await fetch(url + '/api/usage?service=unknown')).status, 400);
-  for (const path of ['/', '/app.js', '/style.css']) {
+  for (const path of ['/', '/app.js', '/style.css', '/favicon.svg']) {
     assert.equal((await fetch(url + path)).status, 200);
   }
 });
