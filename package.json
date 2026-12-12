@@ -1,0 +1,14 @@
+{
+  "name": "service-dashboard",
+  "version": "1.0.0",
+  "description": "A morning review for an operations lead managing eight services. The top row shows the latest day in the supplied data. Start with the largest increase in weekly error rate, then choose a service to see its daily history.",
+  "main": "dashboard.test.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

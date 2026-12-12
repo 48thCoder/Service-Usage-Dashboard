@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health · Operations</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <div class="eyebrow"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true">
+          <path d="M1 10H6L9 2L14 16L18 7L20 10H23" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>Operations &nbsp; / &nbsp; Morning review</div>
+        <h1>Service health</h1>
+        <p id="date"></p>
+      </div>
+      <label for="service">Service
+        <select id="service" disabled><option value="">All services</option></select>
+      </label>
+    </header>
+    <p id="status" role="status">Loading usage data…</p>
+    <div id="report" hidden>
+      <div class="metrics">
+        <div>Requests<strong id="requests"></strong></div>
+        <div>Errors<strong id="errors"></strong></div>
+        <div>Error rate<strong id="rate"></strong></div>
+      </div>
+      <section class="callout" aria-labelledby="signal">
+        <div><h2 id="signal"></h2><p id="reason"></p></div>
+        <button id="inspect"></button>
+      </section>
+      <section class="panel">
+        <div class="heading"><h2 id="table-title"></h2><p id="legend"></p></div>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="table-title">
+          <table aria-labelledby="table-title"><thead id="head"></thead><tbody id="body"></tbody></table>
+        </div>
+      </section>
+      <details>
+        <summary id="data-summary"></summary>
+        <ul id="notes"></ul>
+      </details>
+    </div>
+    <noscript>This page needs JavaScript to load the API.</noscript>
+  </main>
+</body>
+</html>
