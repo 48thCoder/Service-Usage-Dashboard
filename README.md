@@ -1,4 +1,4 @@
-# Service health
+# Service Usage & Health
 
 A morning review for an operations lead managing eight services. The top row shows the latest day in the supplied data. Start with the largest increase in weekly error rate, then choose a service to see its daily history.
 
@@ -10,7 +10,7 @@ Use Node.js 22 or newer. There are no external packages to install. From the fol
 node server.js
 ```
 
-Open [localhost:3000](http://localhost:3000). Stop with Ctrl+C. You can also start the server with `npm start`. Run `npm test` or `node --test` to run the automated checks. The HTTP test starts its own temporary server.
+Open the URL printed in the terminal. The server tries [localhost:3000](http://localhost:3000) first, then [localhost:3001](http://localhost:3001) if port 3000 is busy. Set `PORT` to use a specific port. Stop with Ctrl+C. You can also start the server with `npm start`. Run `npm test` or `node --test` to run the automated checks. The HTTP test starts its own temporary server.
 
 ## What to check
 

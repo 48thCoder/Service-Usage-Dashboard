@@ -31,6 +31,14 @@ const server = http.createServer((req, res) => {
 
 if (require.main === module) {
   const port = Number(process.env.PORT || 3000);
-  server.listen(port, () => console.log('Open http://localhost:' + port));
+  server.on('listening', () => console.log('Open http://localhost:' + server.address().port));
+  if (!process.env.PORT) {
+    server.once('error', err => {
+      if (err.code !== 'EADDRINUSE') throw err;
+      console.warn('Port 3000 is busy. Trying 3001.');
+      server.listen(3001);
+    });
+  }
+  server.listen(port);
 }
 module.exports = server;
